@@ -4,7 +4,8 @@ ENTRY_FILE = "omelette.txt"
 
 
 def load_entry():
-    with open(ENTRY_FILE, encoding="utf-8") as f:
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ENTRY_FILE)
+    with open(path, encoding="utf-8") as f:
         return f.read().strip()
 
 
