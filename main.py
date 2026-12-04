@@ -1,14 +1,25 @@
 import os
 
-with open("omelette.txt", encoding="utf-8") as f:
-    text = f.read().strip()
+ENTRY_FILE = "omelette.txt"
 
-out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-try:
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(text)
-except OSError:
-    pass
 
-print(text)
+def load_entry():
+    with open(ENTRY_FILE, encoding="utf-8") as f:
+        return f.read().strip()
+
+
+def main():
+    text = load_entry()
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+            f.write(text)
+    except OSError:
+        pass
+    print(text)
+    return text
+
+
+if __name__ == "__main__":
+    main()
